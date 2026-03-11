@@ -26,6 +26,15 @@ def init_db():
 
 init_db()
 
+# ── Counts endpoint ─────────────────────────────────────────────────────────
+@app.route("/counts")
+def counts():
+    conn = sqlite3.connect(DB)
+    viewer_count = conn.execute("SELECT COUNT(*) FROM signups WHERE type='viewer'").fetchone()[0]
+    streamer_count = conn.execute("SELECT COUNT(*) FROM signups WHERE type='streamer'").fetchone()[0]
+    conn.close()
+    return jsonify({ "viewer_count": viewer_count, "streamer_count": streamer_count })
+
 # ── Signup endpoint ─────────────────────────────────────────────────────────
 @app.route("/signup", methods=["POST"])
 def signup():
